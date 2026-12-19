@@ -553,7 +553,7 @@
         <span class="availability">Open to work</span>
       </div>
       <label class="theme">
-        <input id="dark" type="checkbox" role="switch" aria-label="Dark theme">
+        <input id="dark" type="checkbox" role="switch" aria-label="Dark theme" autocomplete="off">
         <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
           <path d="M18 2v6m-3-3h6"/>
@@ -656,6 +656,7 @@
 
     const root = document.documentElement;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const themeKey = "avefold-profile-card.theme";
 
     // Keep the visible theme separate from the switch until the old snapshot is captured.
     function applyTheme() {
@@ -663,9 +664,25 @@
       cat.setAttribute("aria-label", toggle.checked ? "Pet the sleeping cat" : "Pet the cat");
     }
 
-    applyTheme();
-    window.addEventListener("pageshow", applyTheme);
+    function restoreTheme() {
+      try {
+        toggle.checked = localStorage.getItem(themeKey) === "dark";
+      } catch {
+        // Keep the current switch state when browser storage is blocked.
+      }
+      applyTheme();
+    }
+
+    restoreTheme();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) restoreTheme();
+    });
     toggle.addEventListener("change", () => {
+      try {
+        localStorage.setItem(themeKey, toggle.checked ? "dark" : "light");
+      } catch {
+        // The theme can still change for this page.
+      }
       if (reducedMotion.matches || !document.startViewTransition ||
           !CSS.supports("clip-path", "circle(1px at 0 0)")) {
         applyTheme();
