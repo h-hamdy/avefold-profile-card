@@ -97,6 +97,7 @@
       --space: clamp(22px, 4.4vw, 32px);
       position: relative;
       width: min(100%, 720px);
+      container-type: inline-size;
       min-width: 0;
       padding: clamp(18px, 5.5vw, 48px);
       background: var(--card);
@@ -300,7 +301,6 @@
     address {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
       border-top: 1px solid var(--line);
@@ -324,33 +324,35 @@
     .copy {
       justify-content: center;
       flex: 0 0 44px;
+      padding: 0;
       color: var(--muted);
       background: none;
       border: 0;
       cursor: pointer;
     }
     .copy .icon { width: 17px; }
-    .email { position: relative; max-width: 100%; }
+    .email { position: relative; width: 100%; }
+    .email a { width: max-content; max-width: 100%; }
     .feedback:not(:empty) {
       position: absolute;
       bottom: 100%;
-      right: 0;
+      left: 0;
       background: var(--ink);
       color: var(--card);
       padding: 4px 9px;
       border-radius: 4px;
       font-size: .8125rem;
+      line-height: 1.25;
     }
     .qr {
       display: block;
       width: 66px;
       border-radius: 4px;
       box-shadow: 0 0 0 1px var(--line);
-      overflow: hidden;
     }
     @media (max-width: 31rem) {
       address { gap: 8px; }
-      a { gap: 5px; }
+      a { gap: 4px; }
       address .icon { width: 16px; }
       .meta { gap: 6px 10px; }
       .copy { flex-basis: 34px; }
@@ -371,6 +373,15 @@
     }
     @media (min-width: 32rem) {
       .qr { width: 99px; }
+    }
+    /* Give enlarged text and copy feedback their own rows when needed. */
+    @container (width < 15rem) {
+      .identity { grid-column: 1 / -1; }
+      .availability { border: 0; padding-left: 0; }
+      address { grid-template-columns: minmax(0, 1fr); }
+      .email { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+      .feedback:not(:empty) { position: static; grid-column: 1 / -1; }
+      .qr { justify-self: end; }
     }
     @media (min-width: 36rem) {
       header {
@@ -398,6 +409,7 @@
       touch-action: manipulation;
     }
     .cat svg { position: absolute; inset: 0; display: block; width: 100%; overflow: visible; }
+    .cat:focus-visible { outline-offset: -2px; }
     .cat-status {
       position: absolute;
       width: 1px;
@@ -637,7 +649,7 @@
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        feedback.textContent = "Email selected. Copy manually.";
+        feedback.textContent = "Copy selected email";
       }
       feedbackTimer = setTimeout(() => feedback.textContent = "", 2600);
     });
