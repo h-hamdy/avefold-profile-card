@@ -1,6 +1,6 @@
 # Avefold Profile Card
 
-[Live demo](https://h-hamdy.github.io/avefold-profile-card/) · [Houssam Hamdy’s website](https://houssamhamdy.com)
+[Live demo](https://h-hamdy.github.io/avefold-profile-card/)
 
 A responsive profile card for Houssam Hamdy, a software engineer in Casablanca, Morocco. Visitors can explore his technical skills and reach him by email or through his website.
 
