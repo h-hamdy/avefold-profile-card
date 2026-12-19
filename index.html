@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Houssam Hamdy — Software Engineer</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: "Source Serif 4";
+      src: url("assets/fonts/source-serif.woff2") format("woff2");
+      font-weight: 200 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Source Serif 4";
+      src: url("assets/fonts/source-serif-italic.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/fonts/inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      --paper: #f7f4ee;
+      --grid: rgb(84 99 122 / 5.5%);
+      --major: rgb(84 99 122 / 11%);
+      --card: #fffcf6;
+      --ink: #15233f;
+      --secondary: #33425f;
+      --muted: #59677b;
+      --accent: #b84b0e;
+      --line: #d4d8dc;
+      --portrait: #eee8dc;
+      --highlight: #fcf0e4;
+      --shadow: rgb(38 39 48 / 7%);
+      color-scheme: light;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 72px 16px 32px;
+      display: grid;
+      place-items: center;
+      font: 1rem/1.5 Inter, system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    }
+    @media (min-width: 34rem) {
+      body { padding-top: 96px; }
+    }
+    @media (min-height: 48rem) {
+      body { padding-block: 96px; }
+    }
+    /* The checkbox still controls the theme when scripting is unavailable. */
+    body[data-theme="dark"], body:not([data-theme]):has(#dark:checked) {
+      --cat-rest: 2px;
+      --eyes-open: 0;
+      --sleeping: 1;
+      --dream-delay: .76s;
+      --idle: paused;
+      --dream: running;
+      --moon: none;
+      --sun: block;
+      --logo-brightness: 1.5;
+      color-scheme: dark;
+      --paper: #182130;
+      --grid: rgb(162 184 210 / 5%);
+      --major: rgb(162 184 210 / 12%);
+      --card: #1e2a3b;
+      --ink: #f1e9db;
+      --secondary: #d4deec;
+      --muted: #b5c3d6;
+      --accent: #ef9860;
+      --line: #45546a;
+      --portrait: #38465a;
+      --highlight: #352e2d;
+      --shadow: rgb(4 10 22 / 18%);
+    }
+    main {
+      --space: clamp(22px, 4.4vw, 32px);
+      position: relative;
+      width: min(100%, 720px);
+      min-width: 0;
+      padding: clamp(18px, 5.5vw, 48px);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px var(--shadow), 0 2px 4px var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p { margin: 0; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    :focus-visible, .theme:has(:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px clamp(6px, 2.3vw, 12px);
+    }
+    .portrait {
+      width: clamp(48px, 16vw, 96px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--portrait);
+    }
+    .portrait img {
+      width: 145%;
+      margin: -8% 0 0 -18%;
+      display: block;
+    }
+    .identity {
+      grid-column: 2;
+      font-family: "Source Serif 4", Georgia, serif;
+    }
+    h1 {
+      font-size: clamp(1.125rem, 5.9vw, 2.875rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+    .identity p {
+      color: var(--accent);
+      font-size: clamp(.95rem, 4.3vw, 1.875rem);
+      line-height: 1.25;
+      letter-spacing: -.025em;
+      font-style: italic;
+      margin-top: 6px;
+    }
+    .theme {
+      grid-area: 1 / -2;
+      justify-self: end;
+      align-self: start;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    .theme input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .theme .icon {
+      grid-area: 1 / 1;
+      pointer-events: none;
+    }
+    .moon { display: var(--moon, block); }
+    .sun { display: var(--sun, none); }
+
+    /* Keep the previous theme still beneath the expanding new snapshot. */
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      ::view-transition-new(root) {
+        animation: theme-reveal 600ms cubic-bezier(.32, .05, .24, 1) both;
+      }
+    }
+    @keyframes theme-reveal {
+      from { clip-path: circle(0 at var(--origin)); }
+      to { clip-path: circle(var(--radius) at var(--origin)); }
+    }
+
+    section { margin-block: var(--space); }
+    h2 {
+      font: 400 .75rem/1.5 "JetBrains Mono", monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .skills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    details { width: 100%; }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: .9375rem;
+      font-weight: 500;
+      letter-spacing: -.015em;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary img {
+      width: 21px;
+      height: 21px;
+      filter: brightness(var(--logo-brightness, 1));
+    }
+    summary::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      margin: -3px 2px 0 auto;
+      border: solid var(--muted);
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    details[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+    summary:hover, details[open] summary, .theme:hover {
+      background: var(--highlight);
+      border-color: var(--accent);
+    }
+    @media (min-width: 34rem) {
+      @supports selector(details::details-content) {
+        /* Keep the open description below the full row of badges. */
+        details { display: contents; }
+        summary::after { margin-left: 5px; }
+        details::details-content { order: 1; flex-basis: 100%; }
+        details:not([open])::details-content { display: none; }
+      }
+    }
+    details p {
+      color: var(--secondary);
+      font-size: .9375rem;
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .meta, .meta span {
+      display: flex;
+      align-items: center;
+    }
+    .meta {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      color: var(--muted);
+      font-size: clamp(.8rem, 2.1vw, .9375rem);
+      letter-spacing: -.015em;
+    }
+    .meta span { gap: 7px; }
+    .meta .icon { width: 17px; height: 17px; }
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #249554;
+    }
+    .bio {
+      margin-top: var(--space);
+      color: var(--secondary);
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      letter-spacing: -.015em;
+      line-height: 1.6;
+    }
+    address {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: calc(var(--space) - 6px);
+      font-size: clamp(.8125rem, 3.3vw, 1rem);
+      color: var(--secondary);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: -.015em;
+    }
+    .links { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    a, .email, .copy {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      min-width: 0;
+    }
+    a { gap: 8px; color: inherit; text-decoration: none; }
+    a:hover, .copy:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .external { color: var(--accent); width: 17px; }
+    .copy {
+      justify-content: center;
+      flex: 0 0 44px;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .copy .icon { width: 17px; }
+    .email { position: relative; max-width: 100%; }
+    .feedback:not(:empty) {
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      background: var(--ink);
+      color: var(--card);
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: .8125rem;
+    }
+    .qr {
+      display: block;
+      width: 66px;
+      border-radius: 4px;
+      box-shadow: 0 0 0 1px var(--line);
+      overflow: hidden;
+    }
+    @media (max-width: 31rem) {
+      address { gap: 8px; }
+      a { gap: 5px; }
+      address .icon { width: 16px; }
+      .meta { gap: 6px 10px; }
+      .copy { flex-basis: 34px; }
+    }
+    @media (max-width: 24rem) {
+      .links a > .icon:first-child { display: none; }
+    }
+    .availability {
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+    }
+    @media (max-width: 22.99rem) {
+      main { padding-inline: 15px; }
+      .meta { font-size: .75rem; }
+      .meta span { gap: 4px; }
+      .theme { width: 40px; }
+      .availability { padding-left: 8px; }
+    }
+    @media (min-width: 32rem) {
+      .qr { width: 99px; }
+    }
+    @media (min-width: 36rem) {
+      header {
+        gap: 12px clamp(16px, 3.8vw, 30px);
+        grid-template-rows: auto auto;
+      }
+      .identity { align-self: end; }
+      .portrait { width: clamp(108px, 18vw, 132px); grid-row: 1 / 3; }
+      .meta { grid-column: 2 / -1; align-self: start; }
+    }
+
+    /* The paws sit one pixel row below the card edge. */
+    .cat {
+      --pixel: 2px;
+      position: absolute;
+      top: calc(-20 * var(--pixel));
+      right: calc(-5 * var(--pixel));
+      width: calc(48 * var(--pixel));
+      height: calc(22 * var(--pixel));
+      display: block;
+      padding: 0;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      touch-action: manipulation;
+    }
+    .cat svg { position: absolute; inset: 0; display: block; width: 100%; overflow: visible; }
+    .cat-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    /* Move the face independently of the paws and the petting reaction. */
+    .cat .rest { transform: translateY(var(--cat-rest, 0)); }
+    .cat .eyes {
+      transform-origin: 13px 12px;
+      transform: scaleY(var(--eyes-open, 1));
+      opacity: var(--eyes-open, 1);
+    }
+    .cat .lids, .cat .dream { opacity: var(--sleeping, 0); }
+    .cat .heart, .cat .smile, .cat.happy .pupils { opacity: 0; }
+    .cat.happy .heart, .cat.happy .smile { opacity: 1; }
+    @media (min-width: 34rem) {
+      .cat { --pixel: 3px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Let the reveal reach the cat before it starts to settle or stir. */
+      .cat .rest { transition: transform .8s cubic-bezier(.4, 0, .2, 1) .22s; }
+      .cat .eyes { transition: transform .42s ease .39s, opacity .2s ease .54s; }
+      .cat .lids { transition: opacity .2s ease .54s; }
+      .cat .dream { transition: opacity .35s ease var(--dream-delay, 0s); }
+      .cat .dream use { animation: drift 3s ease-in-out infinite var(--dream, paused); }
+      .cat .dream use + use { animation-delay: -.9s; }
+      .cat .back {
+        transform-origin: 28px 20px;
+        animation: breathe 4s ease-in-out infinite var(--dream, paused);
+      }
+      .cat:not(.happy) .pupils { animation: blink 5.5s steps(1) infinite var(--idle, running); }
+      .cat .tail {
+        transform-origin: 40px 14px;
+        animation: sway 3.6s ease-in-out infinite alternate var(--idle, running);
+      }
+      .cat.happy .head { animation: nuzzle .75s ease-in-out; }
+      .cat.happy .heart { animation: affection 1.2s ease-out both; }
+    }
+    @keyframes breathe {
+      50% { transform: scaleY(1.065); }
+    }
+    @keyframes drift {
+      50% { transform: translateY(-2px); opacity: .55; }
+    }
+    @keyframes blink {
+      0%, 46%, 100% { transform: none; }
+      43% { transform: translateY(8px) scaleY(.33); }
+    }
+    @keyframes sway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(8deg); }
+    }
+    @keyframes nuzzle {
+      25%, 70% { transform: translateY(-2px); }
+      0%, 50%, 100% { transform: none; }
+    }
+    @keyframes affection {
+      0% { opacity: 0; }
+      18%, 75% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <button class="cat" type="button" aria-label="Pet the cat">
+      <svg viewBox="0 0 48 32" shape-rendering="crispEdges" aria-hidden="true" fill="#492c28">
+        <!-- Striped tail draped over the corner. -->
+        <g class="tail">
+          <path d="M37 12h5v1h2v2h1v2h1v7h-1v3h-1v2h-2v1h-4v-1h-1v-3h1v-1h1v-2h1v-6h-3Z"/>
+          <path fill="#f08b38" d="M38 13h4v1h1v2h1v2h1v6h-1v2h-1v2h-2v1h-3v-3h2v-3h1v-7h-3Z"/>
+          <path fill="#b95425" d="M41 18h4v2h-4zM41 22h4v1h-1v1h-4v-1h1z"/>
+          <path fill="#fff4de" d="M38 26h2v-1h2v1h1v1h-1v1h-1v1h-3Z"/>
+        </g>
+        <!-- Back, shoulder and tucked hind leg. -->
+        <g class="back">
+          <path d="M14 10h5V8h4V7h4V6h7v1h3v1h2v2h2v3h1v4h-1v2h-2v1H14Z"/>
+          <path fill="#ffad51" d="M15 11h5V9h4V8h4V7h6v1h3v1h1v2h2v3h1v3h-1v1h-2v1H15Z"/>
+          <path fill="#d96625" d="M23 9h2v4h-1v1h-1zM28 7h2v5h-1v-1h-1zM33 7h1v1h2v3h-2V9h-1z"/>
+          <path fill="#ed812a" d="M20 14h2v2h8v-2h1v-1h2v-1h4v1h-4v1h-1v1h-1v2h4v1h3v1H19Z"/>
+          <path fill="#fff4de" d="M21 17h7v-1h2v2h4v1H20Z"/>
+          <path fill="#ffcb79" d="M25 9h3v1h-3zM30 7h3v1h-3zM36 9h2v1h-2z"/>
+          <path fill="#c35a28" d="M35 14h2v1h-2zM36 16h3v1h-3z"/>
+        </g>
+        <!-- Ears, tabby markings and a white muzzle. -->
+        <g class="rest">
+          <g class="head">
+            <path d="M4 3h3v1h2v1h2V4h6V3h2V2h3v2h1v5h1v6h-1v2h-2v1H5v-1H3v-2H2V9h1V5h1Z"/>
+            <path fill="#ffab4c" d="M5 4h2v1h1v1h3V5h6V4h2V3h2v2h1v5h1v5h-1v1h-2v1H6v-1H4v-2H3v-4h1V6h1Z"/>
+            <path fill="#ffd080" d="M5 4h2v1H5zM11 5h2v1h-2zM15 5h2v1h-2zM19 3h2v1h-2zM4 8h1v2H4z"/>
+            <path fill="#e87365" d="M5 5h1v1h1v1h1v1H5zM20 4h1v4h-3V6h1V5h1Z"/>
+            <path fill="#ffb5a1" d="M5 6h1v1H5zM20 5h1v2h-1Z"/>
+            <path fill="#d56824" d="M9 6h2v2H9zM13 5h2v3h-1v1h-1zM17 5h1v2h-1zM3 10h3v1H3zM20 10h3v1h-3z"/>
+            <path fill="#fff7e7" d="M12 9h2v2h1v1h2v1h4v2h-1v1h-2v1H7v-1H5v-2h2v-1h3v-1h1v-1h1Z"/>
+            <g class="eyes">
+              <g class="pupils">
+                <path fill="#372125" d="M7 10h3v3H7zM16 10h3v3h-3Z"/>
+                <path fill="white" d="M7 10h1v1H7zM16 10h1v1h-1z"/>
+                <path fill="#995333" d="M9 12h1v1H9zM18 12h1v1h-1z"/>
+              </g>
+              <path class="smile" d="M6 12h1v-1h2v1h1v1H9v-1H7v1H6zM16 12h1v-1h2v1h1v1h-1v-1h-2v1h-1Z"/>
+            </g>
+            <path class="lids" d="M6 11h1v1h3v-1h1v1h-1v1H7v-1H6zM15 11h1v1h3v-1h1v1h-1v1h-3v-1h-1Z"/>
+            <path fill="#f28a78" d="M5 13h3v1H5zM18 13h3v1h-3zM12 12h2v1h-2z"/>
+            <path d="M12 13h2v1h-2zM10 14h2v1h-2zM14 14h2v1h-2zM0 12h4v1H0zM1 15h3v1H1zM22 12h4v1h-4zM22 15h3v1h-3z"/>
+          </g>
+        </g>
+        <g class="dream" fill="#b7d6fa">
+          <defs>
+            <path id="sleep-z" d="M0 0h5v1H4v1H3v1H2v1h3v1H0V4h1V3h1V2h1V1H0Z"/>
+          </defs>
+          <use href="#sleep-z" x="-3" y="1"/>
+          <use href="#sleep-z" x="-10" y="-5"/>
+        </g>
+        <g id="paw">
+          <path d="M5 16h5v1h1v3h-1v1H5v-1H4v-3h1z"/>
+          <path fill="#fff7e7" d="M6 17h3v1h1v2H5v-2h1z"/>
+          <path fill="#eac9a8" d="M6 19h1v1H6zM8 19h1v1H8z"/>
+        </g>
+        <use href="#paw" x="11"/>
+        <path class="heart" fill="#ee5545" d="M22 -2h2v1h1v-1h2v1h1v2h-1v1h-1v1h-1v1h-1V3h-1V2h-1V1h-1v-2h1Z"/>
+      </svg>
+    </button>
+    <span class="cat-status" role="status"></span>
+    <header>
+      <div class="portrait"><img src="assets/houssam-hamdy.png" alt=""></div>
+      <div class="identity">
+        <h1 id="name">Houssam Hamdy</h1>
+        <p>Software Engineer</p>
+      </div>
+      <div class="meta">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.7"/>
+          </svg>
+          Casablanca, Morocco
+        </span>
+        <span class="availability">Open to work</span>
+      </div>
+      <label class="theme">
+        <input id="dark" type="checkbox" role="switch" aria-label="Dark theme">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+          <path d="M18 2v6m-3-3h6"/>
+        </svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </label>
+    </header>
+
+    <p class="bio">I build web applications, backend systems, and AI voice tools.</p>
+
+    <section aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <div class="skills">
+        <details name="skill">
+          <summary><img src="assets/typescript.svg" alt="">TypeScript</summary>
+          <p>TypeScript helps me catch mismatches between the data an API sends and the data a client expects.</p>
+        </details>
+        <details name="skill">
+          <summary><img src="assets/react.svg" alt="">React</summary>
+          <p>I use React to build reusable interface components and manage how they respond to user input.</p>
+        </details>
+        <details name="skill">
+          <summary><img src="assets/nestjs.svg" alt="">NestJS</summary>
+          <p>I use NestJS to organize backend APIs into modules, separating request handling from application logic.</p>
+        </details>
+      </div>
+    </section>
+
+    <address>
+      <div class="links">
+        <div class="email">
+          <a href="mailto:contact@houssamhamdy.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            <span>contact@<wbr>houssamhamdy.com</span>
+          </a>
+          <button class="copy" type="button" aria-label="Copy email address">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/>
+            </svg>
+          </button>
+          <span class="feedback" role="status"></span>
+        </div>
+        <a href="https://houssamhamdy.com">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4" ry="10"/>
+            <path d="M2 12h20"/>
+          </svg>
+          houssamhamdy.com
+          <svg class="icon external" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </a>
+      </div>
+      <img class="qr" src="assets/website-qr.svg" alt="QR code for houssamhamdy.com">
+    </address>
+  </main>
+  <script>
+    const toggle = document.getElementById("dark");
+    const cat = document.querySelector(".cat");
+    const catStatus = document.querySelector(".cat-status");
+    let petTimer;
+    cat.addEventListener("click", () => {
+      clearTimeout(petTimer);
+      cat.classList.add("happy");
+      catStatus.textContent = toggle.checked
+        ? "The cat purrs in its sleep."
+        : "The cat purrs and sends you a heart.";
+      petTimer = setTimeout(() => {
+        cat.classList.remove("happy");
+        catStatus.textContent = "";
+      }, 1200);
+    });
+
+    const feedback = document.querySelector(".feedback");
+    let feedbackTimer;
+    document.querySelector(".copy").addEventListener("click", async () => {
+      const email = document.querySelector(".email a span");
+      clearTimeout(feedbackTimer);
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        feedback.textContent = "Email copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = "Email selected. Copy manually.";
+      }
+      feedbackTimer = setTimeout(() => feedback.textContent = "", 2600);
+    });
+
+    const root = document.documentElement;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Keep the visible theme separate from the switch until the old snapshot is captured.
+    function applyTheme() {
+      document.body.dataset.theme = toggle.checked ? "dark" : "light";
+      cat.setAttribute("aria-label", toggle.checked ? "Pet the sleeping cat" : "Pet the cat");
+    }
+
+    applyTheme();
+    window.addEventListener("pageshow", applyTheme);
+    toggle.addEventListener("change", () => {
+      if (reducedMotion.matches || !document.startViewTransition ||
+          !CSS.supports("clip-path", "circle(1px at 0 0)")) {
+        applyTheme();
+        return;
+      }
+
+      const bounds = toggle.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty("--origin", `${x}px ${y}px`);
+      root.style.setProperty("--radius", `${Math.ceil(radius)}px`);
+
+      const transition = document.startViewTransition(applyTheme);
+      // Another click can supersede the reveal before the snapshots are ready.
+      transition.ready.catch(() => {});
+    });
+  </script>
+</body>
+</html>
